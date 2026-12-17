@@ -1,15 +1,19 @@
 package com.example.temperature;
 
+/** Coursework conversion model. Finite numbers are required; no physical-range policy is imposed. */
 public class Fahrenheit {
     private double value;
 
     public Fahrenheit(double value) {
-        this.value = value;
+        setValue(value);
     }
 
-    // Convert Fahrenheit to Celsius
     public double toCelsius() {
-        return (value - 32) * 5 / 9;
+        double converted = (value - 32.0) * 5.0 / 9.0;
+        if (!Double.isFinite(converted)) {
+            throw new IllegalArgumentException("Temperature is too large to convert.");
+        }
+        return converted;
     }
 
     public double getValue() {
@@ -17,7 +21,9 @@ public class Fahrenheit {
     }
 
     public void setValue(double value) {
+        if (!Double.isFinite(value)) {
+            throw new IllegalArgumentException("Enter a finite temperature.");
+        }
         this.value = value;
     }
 }
-

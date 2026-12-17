@@ -1,49 +1,38 @@
-# Temperature Project
+# Temperature Converter
 
-## Overview
-The Temperature project is a Java application for managing and converting temperature data between Celsius and Fahrenheit. It provides utility classes to facilitate temperature conversions, with a test suite implemented using JUnit 5.
+Java coursework by William Richmond, maintained as a small JavaFX and JUnit example. The application converts Celsius and Fahrenheit in both directions through a desktop interface.
 
-## Features
-- Convert temperatures from Celsius to Fahrenheit.
-- Convert temperatures from Fahrenheit to Celsius.
-- Includes JUnit 5 tests to verify conversion accuracy.
+## Setup
 
-## Project Structure
-- `src/main/java/com/example/temperature`: Contains the main Java classes.
-    - **Celsius.java**: Class representing Celsius temperatures, with methods to convert to Fahrenheit.
-    - **Fahrenheit.java**: Class representing Fahrenheit temperatures, with methods to convert to Celsius.
-- `src/test/java/com/example/temperature`: Contains the JUnit test class for verifying the functionality.
-    - **TemperatureTest.java**: JUnit 5 test class to ensure accurate temperature conversions.
+Requires a **JDK 21 or newer**, with `JAVA_HOME` pointing to that JDK. The Maven build targets Java 21 and uses JavaFX 21. The included Maven Wrapper downloads Maven and dependencies on first use.
 
-## Prerequisites
-- Java 11 or higher
-- Maven 3.6 or higher
-
-## Setup Instructions
-1. **Clone the repository**:
-   ```bash
-   git clone <repository-url>
-
-2. **Navigate to the project directory:**
-
-    ``` bash
-    cd Temperature
-   
-3. **Build the project: Run Maven to compile and package the project.**
-
-    ```bash
-    ./mvnw clean package   # For Linux/Mac
-    mvnw.cmd clean package # For Windows
-    ```
-   
-# Running the Test
-**To verify the functionality, you can run the JUnit tests using Maven:**
-
-```bash
-./mvnw test   # For Linux/Mac
-mvnw.cmd test # For Windows
+```sh
+git clone https://github.com/wrich51697/Temperature.git
+cd Temperature
 ```
 
+Windows PowerShell:
 
-    
+```powershell
+.\mvnw.cmd clean test
+.\mvnw.cmd javafx:run
+```
 
+macOS/Linux:
+
+```sh
+sh mvnw clean test
+sh mvnw javafx:run
+```
+
+Enter a numeric temperature and select **F to C** or **C to F**. The interface displays two decimal places. Invalid input, NaN, infinity, and overflowing conversions are rejected. Negative temperatures are supported; this educational calculator does not impose physical minimums.
+
+## Design and verification
+
+- `Celsius` and `Fahrenheit` contain conversion logic independently of JavaFX controls.
+- `HW1Controller` handles input and results; `HW1` launches the FXML interface.
+- JUnit checks reference points, fractional/negative values, round trips, setters, non-finite input, and overflow.
+
+Automated model tests do not verify the visual layout or interactive accessibility. This is an academic demonstration, not a production measurement application. Maintenance corrects the launcher configuration and adds explicit input boundaries.
+
+William Richmond — [portfolio](https://www.wbr.it.com/). MIT license; see LICENSE.
