@@ -27,8 +27,8 @@ public class HW1Controller {
                 Fahrenheit f = new Fahrenheit(fahrenheit);
                 double celsius = f.toCelsius();
                 resultLabel.setText(String.format("%.2f °F = %.2f °C", fahrenheit, celsius));
-            } catch (NumberFormatException ex) {
-                resultLabel.setText("Invalid input. Please enter a valid number.");
+            } catch (IllegalArgumentException ex) {
+                resultLabel.setText("Invalid input. Please enter a finite number within the conversion range.");
             } catch (Exception ex) {
                 resultLabel.setText("An error occurred: " + ex.getMessage());
             }
@@ -40,8 +40,8 @@ public class HW1Controller {
                 Celsius c = new Celsius(celsius);
                 double fahrenheit = c.toFahrenheit();
                 resultLabel.setText(String.format("%.2f °C = %.2f °F", celsius, fahrenheit));
-            } catch (NumberFormatException ex) {
-                resultLabel.setText("Invalid input. Please enter a valid number.");
+            } catch (IllegalArgumentException ex) {
+                resultLabel.setText("Invalid input. Please enter a finite number within the conversion range.");
             } catch (Exception ex) {
                 resultLabel.setText("An error occurred: " + ex.getMessage());
             }
